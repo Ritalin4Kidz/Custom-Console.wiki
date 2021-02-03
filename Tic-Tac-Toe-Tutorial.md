@@ -316,3 +316,150 @@ if (true)
 
 ### Step 5 - Interaction
 
+Add these variables into your TicTacToe class
+
+```
+Player Player1 = Player("><");
+Player Player2 = Player("()");
+bool Player1Turn = true;
+```
+
+and add this before the main loop in TicTacToeSYDE.cpp
+```
+SYDEKeyCode::KeyCodes_Optimized.push_back(SYDEKey(VK_RIGHT));
+SYDEKeyCode::KeyCodes_Optimized.push_back(SYDEKey(VK_LEFT));
+SYDEKeyCode::KeyCodes_Optimized.push_back(SYDEKey(VK_UP));
+SYDEKeyCode::KeyCodes_Optimized.push_back(SYDEKey(VK_DOWN));
+SYDEKeyCode::KeyCodes_Optimized.push_back(SYDEKey(VK_SPACE));
+```
+
+Declaring these values will allow us to get these Key states back in the TicTacToe game.
+
+Now let's add that Cursor class to the game as well, as we can use that for selecting which space to click on, inside the TicTacToe class add
+```cpp
+TicTacToePiece atPos(Vector2 pos); //public function
+Cursor m_Cursor; //private variable
+```
+
+Our atPos function will be really simple, we will go through the board to see if there is a piece at the location, and return it.
+```cpp
+TicTacToePiece TicTacToe::atPos(Vector2 pos)
+{
+	for (int i = 0; i < m_Board.size(); i++)
+	{
+		if (pos == m_Board[i].getBoardPos())
+		{
+			return m_Board[i];
+		}
+	}
+}
+```
+
+Since the game will be hardcoded to make sure a piece will always be returned, we don't need to worry about a default return here, however feel free to add one.
+
+add this underneath the call to draw_board in window_draw_game
+```
+window = m_Cursor.draw(window, atPos(m_Cursor.getPos()).getPos());
+```
+
+Our window should look like this when we run it
+
+![ThirdProgram](https://github.com/Ritalin4Kidz/Custom-Console/blob/master/Wiki_Images/TicTacToe/ThirdProgram.PNG)
+
+You'll see that the cursor will completely overwrite the marker, since the marker is written with a transparent bg, you can fix this by moving the cursor draw before the draw_board call
+
+```cpp
+ConsoleWindow TicTacToe::window_draw_game(ConsoleWindow window, int windowWidth, int windowHeight)
+{
+	for (int i = 0; i < windowHeight; i++)
+	{
+		for (int ii = 0; ii < windowWidth; ii++)
+		{
+			window.setTextAtPoint(Vector2(ii, i), " ", LIGHTGREY_LIGHTGREY_BG);
+		}
+	}
+	window = m_Cursor.draw(window, atPos(m_Cursor.getPos()).getPos());
+	window = draw_board(window);
+
+	return window;
+}
+```
+
+Create this function inside the TicTacToe class
+```
+void MarkerAtPos(Vector2 pos, Player &player);
+```
+
+We will use this function to draw an 'X' or 'O' marker onto the board. We loop through the board to find the position we are looking for, then apply the marker onto it
+
+```cpp
+void TicTacToe::MarkerAtPos(Vector2 pos, Player& player)
+{
+	for (int i = 0; i < m_Board.size(); i++)
+	{
+		if (pos == m_Board[i].getBoardPos())
+		{
+			m_Board[i].setMarker(player.getMarker());
+			player.AddValue(m_Board[i].getValue());
+		}
+	}
+}
+```
+
+and now finally for the interaction, add this to the window_draw_game function just before the window return
+```cpp
+if (SYDEKeyCode::get_key(VK_RIGHT)._CompareState(KEYDOWN))
+{
+	if (m_Cursor.getPos().getX() < 2)
+	{
+		m_Cursor.SetPos(Vector2(m_Cursor.getPos().getX() + 1, m_Cursor.getPos().getY()));
+	}
+}
+if (SYDEKeyCode::get_key(VK_DOWN)._CompareState(KEYDOWN))
+{
+	if (m_Cursor.getPos().getY() < 2)
+	{
+		m_Cursor.SetPos(Vector2(m_Cursor.getPos().getX(), m_Cursor.getPos().getY() + 1));
+	}
+}
+if (SYDEKeyCode::get_key(VK_LEFT)._CompareState(KEYDOWN))
+{
+	if (m_Cursor.getPos().getX() > 0)
+	{
+		m_Cursor.SetPos(Vector2(m_Cursor.getPos().getX() - 1, m_Cursor.getPos().getY()));
+	}
+}
+if (SYDEKeyCode::get_key(VK_UP)._CompareState(KEYDOWN))
+{
+	if (m_Cursor.getPos().getY() > 0)
+	{
+		m_Cursor.SetPos(Vector2(m_Cursor.getPos().getX(), m_Cursor.getPos().getY() - 1));
+	}
+}
+if (SYDEKeyCode::get_key(VK_SPACE)._CompareState(KEYDOWN))
+{
+	if (atPos(m_Cursor.getPos()).getMarker() == "--")
+	{
+		if (Player1Turn)
+		{
+			MarkerAtPos(m_Cursor.getPos(), Player1);
+		}
+		else {
+			MarkerAtPos(m_Cursor.getPos(), Player2);
+		}
+		Player1Turn = !Player1Turn;
+	}
+}
+```
+
+Here we are grabbing the keystate of the arrow keys + space for our controls. Once the KEYDOWN state is active, we can use the arrow keys to navigate through our board, and the space key to add a marker if it already doesn't exist there yet.
+
+Our window should look like this when we run it and have a play around
+
+![ThirdProgram](https://github.com/Ritalin4Kidz/Custom-Console/blob/master/Wiki_Images/TicTacToe/ThirdProgram.PNG)
+
+### Step 6 - Add A Win State
+
+### Step 7 - Tidying Up
+
+### Step 8 - Extra Features
