@@ -12,7 +12,7 @@ Extract The EngineFiles, lib & include folders into the project directory
 
 ![Extract](https://github.com/Ritalin4Kidz/Custom-Console/blob/master/Wiki_Images/TicTacToe/Extract.PNG)
 
-Add
+Make sure the target platform toolset is v141. Add
 ```
 $(ProjectDir)\include\;%(AdditionalIncludeDirectories)
 ```
