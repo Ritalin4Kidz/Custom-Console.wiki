@@ -1,4 +1,4 @@
-## SYDE Engine Tutorial
+## Tic Tac Toe Tutorial
 
 This is a step-by-step guide to getting a Tic Tac Toe game running in SYDE Engine v1.2.2.0
 
@@ -960,5 +960,3 @@ int main(int argc, char* argv[])
 	return NULL;
 }
 ```
-
-### Step 8 - Extra Features
