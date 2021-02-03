@@ -78,4 +78,98 @@ Our game will now look like this
 
 ### Step 10 - Click Controls
 
+Add this in TicTacToeSYDE.cpp before the main game loop
+```
+SYDEGamePlay::EnableClicking(hOut);
+```
+
+Change the atPos function to return a negative value piece on default, and create a similar getBoardPos function
+```cpp
+TicTacToePiece TicTacToe::atPos(Vector2 pos)
+{
+	for (int i = 0; i < m_Board.size(); i++)
+	{
+		if (pos == m_Board[i].getBoardPos())
+		{
+			return m_Board[i];
+		}
+	}
+	return TicTacToePiece(-1, Vector2(-1, -1));
+}
+
+TicTacToePiece TicTacToe::atBoardPos(Vector2 pos)
+{
+	for (int i = 0; i < m_Board.size(); i++)
+	{
+		if (pos == m_Board[i].getPos())
+		{
+			return m_Board[i];
+		}
+	}
+	return TicTacToePiece(-1, Vector2(-1, -1));
+}
+
+```
+
+Move the code underneath CheckMarker == "--" into a function called AddMarker()
+```
+void TicTacToe::AddMarker(Vector2 pos)
+{
+	if (Player1Turn)
+	{
+		MarkerAtPos(pos, Player1);
+	}
+	else {
+		MarkerAtPos(pos, Player2);
+	}
+	//CHECK FOR WINNER
+	if (CheckWinner(Player1))
+	{
+		winner = true;
+		m_WinnerLabel.setText("Player 1 Wins");
+		play1wongames++;
+		m_WinnerLabel_Player1.setText("Player 1 Wins: " + to_string(play1wongames));
+	}
+	if (CheckWinner(Player2))
+	{
+		winner = true;
+		m_WinnerLabel.setText("Player 2 Wins");
+		play2wongames++;
+		m_WinnerLabel_Player2.setText("Player 2 Wins: " + to_string(play2wongames));
+	}
+	turns++;
+	if (turns > 8)
+	{
+		m_WinnerLabel.setText("Game Is Drawn");
+		drawngames++;
+		m_WinnerLabel_Drawn.setText("Drawn Games: " + to_string(drawngames));
+	}
+	Player1Turn = !Player1Turn;
+}
+```
+
+and change the control function to look like this
+```
+if (SYDEKeyCode::LEFT_CLICK_MOUSE._CompareState(KEYDOWN))
+{
+	if (atBoardPos(SYDEKeyCode::GetLastClickPosition()).getValue() != -1)
+	{
+		if (atBoardPos(SYDEKeyCode::GetLastClickPosition()).getMarker() == "--")
+		{
+			AddMarker(atBoardPos(SYDEKeyCode::GetLastClickPosition()).getBoardPos());
+		}
+	}
+}
+if (SYDEKeyCode::get_key(VK_SPACE)._CompareState(KEYDOWN))
+{
+	if (atPos(m_Cursor.getPos()).getMarker() == "--")
+	{
+		AddMarker(m_Cursor.getPos());
+	}
+}
+```
+Since we can click anywhere on the console, we want to make sure we are not being returned the default marker, before changing the board piece.
+
+This allows for click key states to occur, however since it is based on the position of the marker & click, it will only work for the leftmost "-" in each board piece.
+
 ### Step 11 - Make It Look "Professional"
