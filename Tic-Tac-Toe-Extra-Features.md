@@ -73,6 +73,7 @@ window = m_WinnerLabel_Drawn.draw_ui(window);
 ```
 
 Our game will now look like this
+
 ![SeventhProgram](https://github.com/Ritalin4Kidz/Custom-Console/blob/master/Wiki_Images/TicTacToe/SeventhProgram.PNG)
 
 ### Step 10 - Click Controls
