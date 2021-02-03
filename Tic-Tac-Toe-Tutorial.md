@@ -795,20 +795,6 @@ ConsoleWindow TicTacToe::draw_board(ConsoleWindow window)
 	{
 		window.setTextAtPoint(m_Board[i].getPos(), m_Board[i].getMarker(), window.determineColourAtPoint(m_Board[i].getPos(), BLACK, true));
 	}
-	////FILLING BLANKS
-	if (false)
-	{
-		for (int i = 0; i < m_Board.size(); i++)
-		{
-			if (m_Board[i].getBoardPos().getX() < 2)
-				window.setTextAtPoint(Vector2(m_Board[i].getPos().getX() + 2, m_Board[i].getPos().getY()), "  ", BLACK);
-		}
-		for (int i = 2; i < 11; i++)
-		{
-			window.setTextAtPoint(Vector2(i, 3), "  ", BLACK);
-			window.setTextAtPoint(Vector2(i, 5), "  ", BLACK);
-		}
-	}
 	return window;
 }
 
