@@ -1,5 +1,3 @@
-# SYDE PLATFORMER TUTORIAL
-
 Note: Made using SYDE Engine v1.2.8.0
 
 ***
